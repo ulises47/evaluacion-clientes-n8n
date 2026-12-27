@@ -1,0 +1,219 @@
+{
+  "name": "Evaluacion de clientes",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "18611d59-1f66-4e69-84fb-4aa83904d1dd",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "110f2b33-662e-42f6-ab7a-4e2a053bc0f1",
+              "name": "cliente",
+              "value": "Laura",
+              "type": "string"
+            },
+            {
+              "id": "709d9417-db39-4dab-b630-5adc1c0e6852",
+              "name": "ingresos",
+              "value": 600000,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "1aa34159-2647-4b1d-be5f-1a72730f93e8",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "0aff509e-eb6d-40d2-9a6c-fdd87a5bd45a",
+              "leftValue": "={{ $json.ingresos }}",
+              "rightValue": 700000,
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "3d37fdcc-168c-4e19-b3fa-0e15689f5e48",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ceb5f984-3559-4a87-96dc-05b4b8ab7e30",
+              "name": "Autorizacion",
+              "value": "Aprobado",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        -96
+      ],
+      "id": "1ba0be53-d7cc-4d5b-ba69-5f4025216def",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "e7da3213-7e56-47aa-8043-563953b73feb",
+              "name": "Autorizacion",
+              "value": "No aprobado",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        96
+      ],
+      "id": "a39c05c7-e728-41c3-8bda-398ee41ee2bc",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        944,
+        16
+      ],
+      "id": "60311c2f-ca7b-4374-b698-4b44d3f97dfa",
+      "name": "Merge"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8210e97a-771a-49c7-8244-a0c45ffd3db4",
+  "meta": {
+    "instanceId": "7a83f2490ec3a23bc5289e8843cfec12bf708269488c6957f6812ec6119fefd1"
+  },
+  "nodeGroups": [],
+  "id": "IFkrkIkfVyiz2dPK",
+  "tags": []
+}
